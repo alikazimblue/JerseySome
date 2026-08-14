@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #111111;
+  background: #f9f9fb;
+}
+
+.dark {
+  color: #ececee;
+  background: #0d0d0e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f9f9fb;
+  color: #111111;
+}
+
+.dark body {
+  background: #0d0d0e;
+  color: #ececee;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #d4af37;
+  color: #111111;
+}
