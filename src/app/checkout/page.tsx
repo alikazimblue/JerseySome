@@ -18,7 +18,7 @@ export default function CheckoutPage() {
     startTransition(async () => {
       const inventory = await verifyInventory(items);
       if (!inventory.ok) {
-        setMessage(inventory.message);
+        setMessage(inventory.message ?? "One or more selected items are unavailable.");
         return;
       }
       const result = await createOrder({
@@ -33,7 +33,7 @@ export default function CheckoutPage() {
           country: "US"
         }
       });
-      setMessage(result.ok ? `Order ${result.orderId} created for payment capture.` : result.message);
+      setMessage(result.ok ? `Order ${result.orderId} created for payment capture.` : result.message ?? "Checkout could not be completed.");
     });
   }
 
